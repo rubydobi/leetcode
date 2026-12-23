@@ -7,8 +7,6 @@ class Solution:
         while (j>=i):
             if (ans<(w*min(height[i],height[j]))):
                 ans=w*min(height[i],height[j])
-                print(i ,j)
-                print(ans)
             if (height[j]>height[i]):
                 i+=1
             else:
