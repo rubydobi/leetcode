@@ -6,5 +6,5 @@ class Solution:
         for j in freq.values():
             if (j==1):
                 return -1
-            ans+=(math.ceil(j/3))
+            ans+=((j+2)//3)
         return ans
