@@ -1,13 +1,9 @@
 class Solution:
     def numTimesAllBlue(self, flips: list[int]) -> int:
-        c = 0
-        current_sum = 0
-        
-        for i in range(1, len(flips) + 1):
-            current_sum += flips[i - 1]
-            d = (i * (i + 1)) // 2
-            
-            if d == current_sum:
-                c += 1
-                
-        return c
+        mx = ans = 0
+        for i, x in enumerate(flips, 1):
+            if x > mx:
+                mx = x
+            if mx == i:
+                ans += 1
+        return ans
