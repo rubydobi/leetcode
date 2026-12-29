@@ -1,5 +1,5 @@
 class Solution:
-    def maxProfit(self, n: int, edges: List[List[int]], score: List[int]) -> int:
+    def maxProfit(self, n, edges, score):
         if not edges:
             return sum(s * pos for pos, s in enumerate(sorted(score), 1))
 
@@ -7,16 +7,19 @@ class Solution:
         for u, v in edges:
             need[v] |= 1 << u
 
-        layer = {0: 0}
+        dp = [-1] * (1 << n)
+        dp[0] = 0
+        layer = [0]
 
         for pos in range(1, n + 1):
-            next_layer = {}
-            for done, total in layer.items():
+            next_layer = []
+            for done in layer:
                 for node in range(n):
                     if not (done >> node) & 1 and (done & need[node]) == need[node]:
                         nxt = done | (1 << node)
-                        next_layer[nxt] = max(next_layer.get(nxt, 0), total + score[node] * pos)
+                        if dp[nxt] == -1:
+                            next_layer.append(nxt)
+                        dp[nxt] = max(dp[nxt], dp[done] + score[node] * pos)
             layer = next_layer
 
-        return max(layer.values())
-
+        return dp[-1]
