@@ -1,13 +1,13 @@
 class Solution:
     def mergeAlternately(self, word1: str, word2: str) -> str:
-        l1 = len(word1)
-        l2 = len(word2)
-        w = ''
-        for i in range(min(l1,l2)):
-            w += word1[i]+word2[i]
-        if l1<l2:
-            return w+word2[l1:]
-        elif l1>l2:
-            return w+word1[l2:]
+        a=""
+        for i in range(0,min(len(word1),len(word2))):
+            a+=word1[i]+word2[i]
+        if len(word1)==len(word2):
+            return a
+        if len(word1)>len(word2):
+            a+=word1[len(word2):len(word1)]
         else:
-            return w
+            a+=word2[len(word1):len(word2)]
+        return a
+        
